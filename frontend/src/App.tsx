@@ -12,7 +12,7 @@ import {
   Home,
 } from 'lucide-react'
 import type { AppStateSnapshot, ModelInfo, ReplayData } from './types'
-import { api } from './lib/api'
+import { api, getWebSocketUrl, isDemoMode, onDemoModeChange } from './lib/api'
 import { OperationsView } from './components/OperationsView'
 import { ReplayView } from './components/ReplayView'
 import { ReportsView } from './components/ReportsView'
@@ -108,6 +108,7 @@ export default function App() {
   const [replay, setReplay] = useState<ReplayData | null>(null)
   const [modelInfo, setModelInfo] = useState<ModelInfo | null>(null)
   const [wsLive, setWsLive] = useState(false)
+  const [demoActive, setDemoActive] = useState(isDemoMode())
   const [error, setError] = useState<string | null>(null)
   const [nowIst, setNowIst] = useState<string>('')
   const [toast, setToast] = useState<{ msg: string; tone: 'info' | 'success' | 'warn' } | null>(null)
@@ -171,16 +172,20 @@ export default function App() {
       })
   }, [])
 
-  // Live WebSocket telemetry
+  // Live WebSocket telemetry (skipped cleanly when running client-side demo engine on static host)
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const wsUrl = `${protocol}//${window.location.host}/ws`
+    const unsub = onDemoModeChange((m) => setDemoActive(m))
+    if (demoActive) {
+      setWsLive(false)
+      return () => unsub()
+    }
+    const wsUrl = getWebSocketUrl()
     let ws: WebSocket | null = null
     let closed = false
     let pingTimer: number | undefined
 
     const connect = () => {
-      if (closed) return
+      if (closed || isDemoMode()) return
       try {
         ws = new WebSocket(wsUrl)
         ws.onopen = () => {
@@ -200,7 +205,7 @@ export default function App() {
         ws.onclose = () => {
           setWsLive(false)
           if (pingTimer) clearInterval(pingTimer)
-          if (!closed) setTimeout(connect, 3500)
+          if (!closed && !isDemoMode()) setTimeout(connect, 4000)
         }
         ws.onerror = () => setWsLive(false)
       } catch {
@@ -210,11 +215,12 @@ export default function App() {
 
     connect()
     return () => {
+      unsub()
       closed = true
       if (pingTimer) clearInterval(pingTimer)
       ws?.close()
     }
-  }, [])
+  }, [demoActive])
 
   const navItems: { id: ViewTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'ops', label: t.tabs.ops, icon: <MapIcon className="h-3.5 w-3.5" /> },
@@ -363,14 +369,23 @@ export default function App() {
             </div>
 
             <div
+              title={
+                wsLive
+                  ? 'Connected to live FastAPI WebSocket backend'
+                  : demoActive
+                    ? 'Running full interactive simulation engine locally in browser (static host)'
+                    : 'Connecting to backend...'
+              }
               className={`flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[10.5px] font-bold ${
                 wsLive
                   ? 'border-green-300 bg-green-50 text-green-800'
-                  : 'border-amber-300 bg-amber-50 text-amber-800'
+                  : demoActive
+                    ? 'border-amber-400 bg-amber-50 text-amber-900'
+                    : 'border-slate-300 bg-slate-50 text-slate-700'
               }`}
             >
               {wsLive ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-              {wsLive ? 'LIVE FEED' : 'SYNCING'}
+              {wsLive ? 'LIVE FEED' : demoActive ? 'DEMO ENGINE' : 'SYNCING'}
             </div>
           </div>
         </div>
