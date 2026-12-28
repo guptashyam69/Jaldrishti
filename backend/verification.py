@@ -166,10 +166,11 @@ def verify_report(
             "detail": f"Aligns with model ({est_depth:.0f} cm) at {nearest_seg['elevation_m']} m elev",
         })
     elif depth_gap <= 28:
+        relation = "exceeds" if reported_depth_cm > est_depth else "is below"
         checks.append({
             "name": "Terrain & Gauge Match",
             "status": "warn",
-            "detail": f"Report ({int(reported_depth_cm)} cm) exceeds model estimate ({est_depth:.0f} cm)",
+            "detail": f"Report ({int(reported_depth_cm)} cm) {relation} model estimate ({est_depth:.0f} cm)",
         })
     else:
         score -= 18
