@@ -4,8 +4,10 @@ import {
   Cpu,
   Map as MapIcon,
   MessageSquareWarning,
+  Moon,
   PhoneCall,
   Siren,
+  Sun,
   Volume2,
   Wifi,
   WifiOff,
@@ -104,6 +106,13 @@ export default function App() {
   const [tab, setTab] = useState<ViewTab>('ops')
   const [lang, setLang] = useState<Lang>('en')
   const [fontScale, setFontScale] = useState<number>(100)
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('jaldrishti_theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
   const [state, setState] = useState<AppStateSnapshot | null>(null)
   const [replay, setReplay] = useState<ReplayData | null>(null)
   const [modelInfo, setModelInfo] = useState<ModelInfo | null>(null)
@@ -122,6 +131,14 @@ export default function App() {
       document.documentElement.style.fontSize = '100%'
     }
   }, [fontScale])
+
+  // Apply Light / Dark theme class & persist choice
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode)
+    try {
+      localStorage.setItem('jaldrishti_theme', darkMode ? 'dark' : 'light')
+    } catch {}
+  }, [darkMode])
 
   // Live IST clock
   useEffect(() => {
@@ -294,6 +311,26 @@ export default function App() {
                 A+
               </button>
             </div>
+            <span className="h-3 w-px bg-slate-400" />
+            {/* Light / Dark Mode Toggle */}
+            <button
+              onClick={() => setDarkMode((d) => !d)}
+              className="flex items-center gap-1 rounded border border-slate-400 bg-white px-2 py-0.5 text-[10.5px] font-semibold text-slate-800 transition hover:bg-slate-100"
+              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {darkMode ? (
+                <>
+                  <Sun className="h-3 w-3 text-amber-500" />
+                  Light
+                </>
+              ) : (
+                <>
+                  <Moon className="h-3 w-3 text-gov-navy" />
+                  Dark
+                </>
+              )}
+            </button>
             <span className="h-3 w-px bg-slate-400" />
             {/* Language Toggle */}
             <div className="flex overflow-hidden rounded border border-slate-400 bg-white text-[10.5px]">

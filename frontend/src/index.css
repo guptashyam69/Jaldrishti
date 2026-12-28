@@ -173,3 +173,223 @@ input[type='range'].ops-slider::-webkit-slider-thumb {
   border-color: #94a3b8 !important;
   color: #0f172a !important;
 }
+
+/* ============================================================
+   CLASSIC INDIAN GOVERNMENT — DARK / HIGH-CONTRAST MODE
+   Toggled via `html.dark` from the GIGW top utility bar.
+   ============================================================ */
+html.dark,
+html.dark body,
+html.dark #root {
+  background-color: #0b1220 !important;
+  color: #e6edf5 !important;
+}
+
+/* Core semantic surfaces */
+html.dark .bg-ops-bg {
+  background-color: #0b1220 !important;
+}
+html.dark .bg-ops-surface {
+  background-color: #111b2e !important;
+}
+html.dark .bg-ops-card {
+  background-color: #162238 !important;
+}
+html.dark .bg-ops-elevated {
+  background-color: #1d2c47 !important;
+}
+html.dark .bg-gov-strip {
+  background-color: #070d18 !important;
+}
+html.dark .bg-gov-cream {
+  background-color: #211a0e !important;
+}
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #111b2e !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #162238 !important;
+}
+html.dark .bg-slate-200 {
+  background-color: #1f2e4a !important;
+}
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1d2c47 !important;
+}
+
+/* Borders */
+html.dark .border-ops-border,
+html.dark .border-slate-300,
+html.dark .border-slate-400,
+html.dark .border-slate-200 {
+  border-color: #2b3f5e !important;
+}
+html.dark .divide-ops-border\/50 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(43, 63, 94, 0.55) !important;
+}
+html.dark .border-amber-300,
+html.dark .border-amber-400 {
+  border-color: #92600e !important;
+}
+
+/* Text */
+html.dark .text-ops-text,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #e6edf5 !important;
+}
+html.dark .text-ops-muted,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #9fb2c9 !important;
+}
+html.dark .text-slate-500 {
+  color: #8aa0ba !important;
+}
+html.dark .text-gov-navy,
+html.dark .text-gov-navyDark {
+  color: #7cc4fa !important;
+}
+html.dark .text-gov-green {
+  color: #4ade80 !important;
+}
+
+/* Status pills & alert tint panels in dark mode */
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/70,
+html.dark .bg-blue-100 {
+  background-color: rgba(30, 64, 175, 0.25) !important;
+}
+html.dark .border-blue-300 {
+  border-color: #2563eb !important;
+}
+html.dark .bg-green-50,
+html.dark .bg-green-100,
+html.dark .bg-emerald-50 {
+  background-color: rgba(21, 128, 61, 0.22) !important;
+}
+html.dark .border-green-300,
+html.dark .border-green-600,
+html.dark .border-green-700,
+html.dark .border-emerald-300 {
+  border-color: #16a34a !important;
+}
+html.dark .text-green-800,
+html.dark .text-green-700,
+html.dark .text-green-900 {
+  color: #86efac !important;
+}
+html.dark .bg-amber-50,
+html.dark .bg-amber-100 {
+  background-color: rgba(180, 83, 9, 0.22) !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-700 {
+  color: #fcd34d !important;
+}
+html.dark .bg-orange-50 {
+  background-color: rgba(194, 65, 12, 0.24) !important;
+}
+html.dark .text-orange-800,
+html.dark .text-orange-700 {
+  color: #fdba74 !important;
+}
+html.dark .bg-red-50,
+html.dark .bg-red-100 {
+  background-color: rgba(185, 28, 28, 0.24) !important;
+}
+html.dark .border-red-300,
+html.dark .border-red-400,
+html.dark .border-red-500,
+html.dark .border-red-600 {
+  border-color: #dc2626 !important;
+}
+html.dark .text-red-800,
+html.dark .text-red-700,
+html.dark .text-red-900 {
+  color: #fca5a5 !important;
+}
+
+/* Keep solid government navy buttons crisp in dark mode */
+html.dark .bg-gov-navy {
+  background-color: #14497e !important;
+  color: #ffffff !important;
+}
+html.dark nav.bg-gov-navy {
+  background-color: #092746 !important;
+}
+html.dark footer.bg-gov-navy {
+  background-color: #092746 !important;
+}
+
+/* Form controls */
+html.dark input:not([type='range']):not([type='checkbox']),
+html.dark select,
+html.dark textarea {
+  background-color: #0e1726 !important;
+  color: #e6edf5 !important;
+  border-color: #334a6b !important;
+}
+html.dark input[type='range'].ops-slider {
+  background: #2b3f5e !important;
+}
+html.dark input[type='range'].ops-slider::-webkit-slider-thumb {
+  background: #38bdf8 !important;
+  border-color: #0b1220 !important;
+}
+
+/* Recharts dark mode */
+html.dark .recharts-cartesian-axis-tick-value,
+html.dark .recharts-text {
+  fill: #cbd5e1 !important;
+}
+html.dark .recharts-cartesian-grid line {
+  stroke: #22324a !important;
+}
+html.dark .recharts-default-tooltip {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html.dark .recharts-tooltip-label,
+html.dark .recharts-tooltip-item {
+  color: #e2e8f0 !important;
+}
+
+/* Leaflet dark mode */
+html.dark .leaflet-container {
+  background: #060a12 !important;
+}
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip,
+html.dark .leaflet-tooltip {
+  background: rgba(15, 23, 42, 0.96) !important;
+  color: #f1f5f9 !important;
+  border-color: #38bdf8 !important;
+}
+html.dark .leaflet-tooltip-top:before {
+  border-top-color: #38bdf8 !important;
+}
+html.dark .leaflet-control-zoom a {
+  background: #111b2e !important;
+  color: #e2e8f0 !important;
+  border-color: #2b3f5e !important;
+}
+html.dark .leaflet-control-attribution {
+  background: rgba(11, 18, 32, 0.85) !important;
+  color: #94a3b8 !important;
+}
+html.dark .leaflet-control-attribution a {
+  color: #7cc4fa !important;
+}
+
+/* Dark scrollbars */
+html.dark ::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334a6b;
+}

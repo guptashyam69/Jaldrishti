@@ -74,11 +74,26 @@ export const FloodMap: React.FC<FloodMapProps> = ({
     pin: L.LayerGroup
   } | null>(null)
 
-  const [basemap, setBasemap] = useState<'dark' | 'street' | 'topo'>('street')
+  const [basemap, setBasemap] = useState<'dark' | 'street' | 'topo'>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'street'
+  )
   const [showSensors, setShowSensors] = useState(true)
   const [showReports, setShowReports] = useState(true)
   const [showResources, setShowResources] = useState(true)
   const [layerMenuOpen, setLayerMenuOpen] = useState(false)
+
+  // Automatically switch basemap when user toggles global Light / Dark mode
+  useEffect(() => {
+    const syncBasemap = () => {
+      const isDark = document.documentElement.classList.contains('dark')
+      setBasemap((curr) => (curr === 'topo' ? 'topo' : isDark ? 'dark' : 'street'))
+    }
+    const obs = new MutationObserver(syncBasemap)
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => obs.disconnect()
+  }, [])
 
   // Initialize Leaflet map once
   useEffect(() => {
